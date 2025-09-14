@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>CinePlus · Cartelera</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Barra de navegación -->
+  <nav class="navbar navbar-expand-lg border-bottom border-secondary-subtle">
+    <div class="container">
+      <a class="navbar-brand text-info fw-bold" href="index.html">🎬 CinePlus</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Cartelera</a></li>
+          <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito <span class="badge bg-info ms-1" id="cartCount">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="d-flex align-items-center mb-3">
+      <h1 class="h3 m-0">Cartelera</h1>
+      <div class="ms-auto d-flex gap-2">
+        <select id="filtroGenero" class="form-select form-select-sm" style="width:180px"></select>
+        <input id="busqueda" class="form-control form-control-sm" placeholder="Buscar título…">
+      </div>
+    </div>
+    <div id="gridCartelera" class="row g-3"></div>
+  </main>
+
+  <!-- Modal sinopsis / tráiler -->
+  <div class="modal fade" id="modalSyn" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="synTitle" class="modal-title"></h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p id="synText" class="mb-3"></p>
+          <div class="ratio ratio-16x9">
+            <iframe id="ytFrame" src="" title="Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
